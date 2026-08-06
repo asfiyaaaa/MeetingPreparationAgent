@@ -1,0 +1,6 @@
+# MCP server only — Microsoft Graph gateway.
+# Deliberately excludes semantic-kernel: the model never runs in this process.
+mcp==1.28.1
+msal==1.35.0
+aiohttp==3.13.2
+python-dotenv==1.2.1

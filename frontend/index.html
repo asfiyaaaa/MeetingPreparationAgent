@@ -1,0 +1,347 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Meeting Preparation Agent — Walk into every meeting prepared</title>
+    <meta name="description" content="An autonomous executive briefing engine. It reads your calendar, email, Teams threads and OneDrive, then compiles a briefing for every meeting on your day.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="aurora" aria-hidden="true"><i></i><i></i><i></i></div>
+<div class="grid-veil" aria-hidden="true"></div>
+
+<!-- ===================== NAV ===================== -->
+<header class="nav" id="nav">
+    <div class="nav-inner">
+        <a href="index.html" class="brand">
+            <span class="brand-mark"><i class="fa-solid fa-wand-magic-sparkles"></i></span>
+            <span>Meeting Prep Agent</span>
+        </a>
+
+        <nav>
+            <ul class="nav-links">
+                <li><a href="#features">Features</a></li>
+                <li><a href="#how">How it works</a></li>
+                <li><a href="#architecture">Architecture</a></li>
+                <li><a href="#tools">Tools</a></li>
+            </ul>
+        </nav>
+
+        <div class="nav-actions">
+            <a href="app.html" class="btn btn-primary">
+                <i class="fa-solid fa-bolt"></i><span>Open Dashboard</span>
+            </a>
+        </div>
+    </div>
+</header>
+
+<main>
+
+<!-- ===================== HERO ===================== -->
+<section class="hero wrap">
+    <div class="hero-inner">
+        <div class="badge">
+            <b><i class="fa-solid fa-plug"></i> MCP</b>
+            Powered by Model Context Protocol
+        </div>
+
+        <h1>Walk into every meeting <span class="text-gradient">already prepared</span>.</h1>
+
+        <p class="hero-sub">
+            Your agent reads today's calendar, digs up the email threads and Teams
+            conversations behind each meeting, pulls the relevant OneDrive documents,
+            and hands you one clean briefing — before anyone joins the call.
+        </p>
+
+        <div class="hero-cta">
+            <a href="app.html" class="btn btn-primary btn-lg">
+                Generate today's briefing <i class="fa-solid fa-arrow-right"></i>
+            </a>
+            <a href="#how" class="btn btn-ghost btn-lg">
+                <i class="fa-regular fa-circle-play"></i> See how it works
+            </a>
+        </div>
+
+        <div class="hero-meta">
+            <span><i class="fa-solid fa-circle-check"></i> Runs entirely on your own infrastructure</span>
+            <span><i class="fa-solid fa-circle-check"></i> Microsoft 365 native</span>
+        </div>
+    </div>
+</section>
+
+<!-- ===================== INTEGRATIONS ===================== -->
+<section class="strip">
+    <div class="wrap strip-inner">
+        <span class="strip-label">Reads from</span>
+        <span class="strip-item"><i class="fa-regular fa-calendar-check"></i> Outlook Calendar</span>
+        <span class="strip-item"><i class="fa-regular fa-envelope"></i> Exchange Mail</span>
+        <span class="strip-item"><i class="fa-solid fa-comments"></i> Microsoft Teams</span>
+        <span class="strip-item"><i class="fa-solid fa-cloud"></i> OneDrive</span>
+    </div>
+</section>
+
+<!-- ===================== FEATURES ===================== -->
+<section class="section wrap" id="features">
+    <div class="section-head center reveal">
+        <span class="eyebrow">Capabilities</span>
+        <h2>Everything you'd research by hand — done before you ask</h2>
+        <p>The agent decides which sources to query for each meeting, then writes the brief itself.</p>
+    </div>
+
+    <div class="grid-3">
+        <article class="feature reveal">
+            <div class="feature-icon"><i class="fa-solid fa-calendar-day"></i></div>
+            <h3>Full-day schedule sweep</h3>
+            <p>Pulls every event on today's calendar, including recurring occurrences that a naive calendar query would silently miss.</p>
+        </article>
+
+        <article class="feature reveal">
+            <div class="feature-icon cyan"><i class="fa-solid fa-clock-rotate-left"></i></div>
+            <h3>Conversation history</h3>
+            <p>Finds the email threads and Teams messages behind each meeting, filters out unrelated noise, and summarises what was already agreed.</p>
+        </article>
+
+        <article class="feature reveal">
+            <div class="feature-icon green"><i class="fa-regular fa-folder-open"></i></div>
+            <h3>Relevant documents</h3>
+            <p>Searches OneDrive for files tied to the meeting topic and links them directly, skipping generic keyword matches.</p>
+        </article>
+
+        <article class="feature reveal">
+            <div class="feature-icon"><i class="fa-solid fa-paperclip"></i></div>
+            <h3>Invite attachments</h3>
+            <p>Lists the files attached to each calendar invite so nothing arrives as a surprise mid-call.</p>
+        </article>
+
+        <article class="feature reveal">
+            <div class="feature-icon cyan"><i class="fa-regular fa-paper-plane"></i></div>
+            <h3>Automatic organizer reminders</h3>
+            <p>Emails each organizer a formatted HTML brief for their own meeting, with the invite's attachments included.</p>
+        </article>
+
+        <article class="feature reveal">
+            <div class="feature-icon green"><i class="fa-solid fa-shield-halved"></i></div>
+            <h3>Credentials stay isolated</h3>
+            <p>Every Microsoft Graph token lives in one process. The API layer and the model never hold a secret or see raw file bytes.</p>
+        </article>
+    </div>
+</section>
+
+<!-- ===================== STATS ===================== -->
+<section class="wrap reveal">
+    <div class="stats">
+        <div class="stat">
+            <b class="text-gradient">8</b>
+            <span>MCP tools exposed</span>
+        </div>
+        <div class="stat">
+            <b class="text-gradient">3</b>
+            <span>Isolated services</span>
+        </div>
+        <div class="stat">
+            <b class="text-gradient">4</b>
+            <span>Microsoft 365 sources</span>
+        </div>
+        <div class="stat">
+            <b class="text-gradient">0</b>
+            <span>Credentials in the API layer</span>
+        </div>
+    </div>
+</section>
+
+<!-- ===================== HOW IT WORKS ===================== -->
+<section class="section wrap" id="how">
+    <div class="section-head center reveal">
+        <span class="eyebrow">How it works</span>
+        <h2>One click, one autonomous research pass</h2>
+        <p>You press a button. The model decides the rest.</p>
+    </div>
+
+    <div class="pipeline">
+        <article class="step reveal">
+            <div class="step-num"></div>
+            <h3>Discover the day</h3>
+            <p>The agent asks for every event in today's window — expanding recurring series into real occurrences, read in your mailbox's own timezone.</p>
+        </article>
+
+        <article class="step reveal">
+            <div class="step-num"></div>
+            <h3>Chase the context</h3>
+            <p>For each meeting it searches mail and Teams, strips filler words from vague subjects, and looks up OneDrive only when the topic is specific enough to be worth it.</p>
+        </article>
+
+        <article class="step reveal">
+            <div class="step-num"></div>
+            <h3>Write and deliver</h3>
+            <p>It assembles a scannable markdown brief, then emails each organizer the section that belongs to them — attachments and all.</p>
+        </article>
+    </div>
+</section>
+
+<!-- ===================== ARCHITECTURE ===================== -->
+<section class="section wrap" id="architecture">
+    <div class="section-head center reveal">
+        <span class="eyebrow">Architecture</span>
+        <h2>Three services. Three ports. One protocol.</h2>
+        <p>The dashboard, the API and the Microsoft Graph gateway run as separate processes and speak Model Context Protocol over SSE.</p>
+    </div>
+
+    <div class="arch reveal">
+        <div class="arch-row">
+            <div class="tier">
+                <span class="tier-port">:3000</span>
+                <h4>Dashboard</h4>
+                <p>Static frontend. Holds no keys and talks only to the API.</p>
+                <ul>
+                    <li><i class="fa-solid fa-circle"></i> Live health checks</li>
+                    <li><i class="fa-solid fa-circle"></i> Markdown rendering</li>
+                    <li><i class="fa-solid fa-circle"></i> Copy, download, print</li>
+                </ul>
+            </div>
+
+            <div class="tier">
+                <span class="tier-port">:8000</span>
+                <h4>Backend API</h4>
+                <p>Runs the agent loop and acts as the MCP client. Zero Graph credentials.</p>
+                <ul>
+                    <li><i class="fa-solid fa-circle"></i> Semantic Kernel orchestration</li>
+                    <li><i class="fa-solid fa-circle"></i> Live tool discovery</li>
+                    <li><i class="fa-solid fa-circle"></i> Auto-reconnecting MCP client</li>
+                </ul>
+            </div>
+
+            <div class="tier">
+                <span class="tier-port">:8100</span>
+                <h4>MCP Server</h4>
+                <p>Owns every Microsoft Graph credential and API call, exposed as MCP tools.</p>
+                <ul>
+                    <li><i class="fa-solid fa-circle"></i> SSE transport</li>
+                    <li><i class="fa-solid fa-circle"></i> MSAL app-only auth</li>
+                    <li><i class="fa-solid fa-circle"></i> File bytes never leave</li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="arch-link">
+            <i class="fa-solid fa-arrow-down-long"></i>
+            Microsoft Graph
+        </div>
+
+        <div class="tier" style="text-align:center">
+            <h4>Microsoft 365 tenant</h4>
+            <p style="margin:0">Calendar &middot; Mail &middot; Teams &middot; OneDrive &middot; SendMail</p>
+        </div>
+    </div>
+</section>
+
+<!-- ===================== TOOLS ===================== -->
+<section class="section wrap" id="tools">
+    <div class="section-head center reveal">
+        <span class="eyebrow">MCP surface</span>
+        <h2>The eight tools the agent can reach for</h2>
+        <p>Any MCP host — this dashboard, an IDE, another agent — can connect to the same server and use them.</p>
+    </div>
+
+    <div class="tools">
+        <div class="tool reveal">
+            <div class="tool-ico"><i class="fa-regular fa-calendar"></i></div>
+            <div>
+                <code>get_upcoming_meetings</code>
+                <p>Every event in a window, recurring occurrences expanded.</p>
+            </div>
+        </div>
+
+        <div class="tool reveal">
+            <div class="tool-ico"><i class="fa-solid fa-circle-info"></i></div>
+            <div>
+                <code>get_meeting_details</code>
+                <p>Body, organizer and attendee list for a single event.</p>
+            </div>
+        </div>
+
+        <div class="tool reveal">
+            <div class="tool-ico"><i class="fa-solid fa-paperclip"></i></div>
+            <div>
+                <code>get_event_attachments</code>
+                <p>Attachment metadata only — never the raw file bytes.</p>
+            </div>
+        </div>
+
+        <div class="tool reveal">
+            <div class="tool-ico"><i class="fa-regular fa-envelope"></i></div>
+            <div>
+                <code>search_recent_emails</code>
+                <p>Keyword search across the mailbox for prior context.</p>
+            </div>
+        </div>
+
+        <div class="tool reveal">
+            <div class="tool-ico"><i class="fa-solid fa-comments"></i></div>
+            <div>
+                <code>search_teams_chats</code>
+                <p>Finds Teams conversations tied to the meeting topic.</p>
+            </div>
+        </div>
+
+        <div class="tool reveal">
+            <div class="tool-ico"><i class="fa-solid fa-cloud"></i></div>
+            <div>
+                <code>search_onedrive_files</code>
+                <p>Locates project documents and returns viewer links.</p>
+            </div>
+        </div>
+
+        <div class="tool reveal">
+            <div class="tool-ico"><i class="fa-regular fa-file-lines"></i></div>
+            <div>
+                <code>get_file_content</code>
+                <p>Extracts document text, truncated to stay context-safe.</p>
+            </div>
+        </div>
+
+        <div class="tool reveal">
+            <div class="tool-ico"><i class="fa-regular fa-paper-plane"></i></div>
+            <div>
+                <code>send_meeting_reminder</code>
+                <p>Emails the organizer their brief, attachments included.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ===================== CTA ===================== -->
+<section class="section wrap">
+    <div class="cta reveal">
+        <h2>Your next meeting starts soon.</h2>
+        <p>Generate today's briefing and see exactly what the agent finds across your calendar, inbox and files.</p>
+        <div class="cta-actions">
+            <a href="app.html" class="btn btn-primary btn-lg">
+                Open the dashboard <i class="fa-solid fa-arrow-right"></i>
+            </a>
+        </div>
+    </div>
+</section>
+
+</main>
+
+<!-- ===================== FOOTER ===================== -->
+<footer class="footer">
+    <div class="wrap footer-inner">
+        <p>Meeting Preparation Agent &middot; Model Context Protocol over SSE</p>
+        <ul class="footer-links">
+            <li><a href="#features">Features</a></li>
+            <li><a href="#architecture">Architecture</a></li>
+            <li><a href="app.html">Dashboard</a></li>
+        </ul>
+    </div>
+</footer>
+
+<script src="landing.js"></script>
+</body>
+</html>

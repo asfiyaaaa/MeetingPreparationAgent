@@ -1,0 +1,39 @@
+# Secrets — must never enter a build context or an image layer.
+.env
+.env.*
+!.env.example
+
+# Local virtualenv (Windows binaries; would also bloat the context)
+venv/
+ENV/
+env/
+
+# Local runtime output. Logs in particular must not enter a build context:
+# they would be baked into a layer and then shadowed by the logs volume,
+# invisible but still shipped inside the image.
+logs/
+data/
+
+# Python caches
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# VCS and editors
+.git/
+.gitignore
+.vscode/
+.idea/
+.claude/
+
+# Docs and local tooling not needed at runtime
+README.md
+run.ps1
+
+# OS noise
+.DS_Store
+Thumbs.db
+desktop.ini

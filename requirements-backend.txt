@@ -1,0 +1,9 @@
+# Backend API — agent orchestration and MCP client.
+# Declares no Graph dependency: this process holds no Microsoft credentials and
+# contains none of the mcp_server code. (msal still lands in the image as a
+# transitive dependency of semantic-kernel's Azure extras; nothing imports it.)
+mcp==1.28.1
+semantic-kernel==1.44.0
+fastapi==0.121.2
+uvicorn[standard]==0.41.0
+python-dotenv==1.2.1

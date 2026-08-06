@@ -1,0 +1,16 @@
+# --- MCP (server + client, SSE transport) ---
+mcp==1.28.1
+
+# --- Backend API ---
+fastapi==0.121.2
+uvicorn[standard]==0.41.0
+
+# --- AI orchestration ---
+semantic-kernel==1.44.0
+
+# --- Microsoft Graph ---
+msal==1.35.0
+aiohttp==3.13.2
+
+# --- Config ---
+python-dotenv==1.2.1

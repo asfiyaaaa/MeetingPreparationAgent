@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard — Meeting Preparation Agent</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="dashboard.css">
+</head>
+<body class="app">
+
+<div class="aurora" aria-hidden="true"><i></i><i></i><i></i></div>
+
+<!-- ===================== NAV ===================== -->
+<header class="nav scrolled">
+    <div class="nav-inner">
+        <a href="index.html" class="brand">
+            <span class="brand-mark"><i class="fa-solid fa-wand-magic-sparkles"></i></span>
+            <span>Meeting Prep Agent</span>
+        </a>
+
+        <div class="nav-actions">
+            <!-- Reflects the real /api/health response, not a hard-coded label. -->
+            <div class="conn" id="conn" data-state="checking">
+                <span class="conn-dot"></span>
+                <span class="conn-text" id="conn-text">Checking services…</span>
+            </div>
+            <a href="index.html" class="btn btn-ghost">
+                <i class="fa-solid fa-arrow-left"></i><span>Home</span>
+            </a>
+        </div>
+    </div>
+</header>
+
+<main class="app-grid wrap">
+
+    <!-- ===================== SIDEBAR ===================== -->
+    <aside class="side">
+        <section class="panel">
+            <header class="panel-head">
+                <h2><i class="fa-regular fa-calendar-check"></i> Today's schedule</h2>
+            </header>
+
+            <p class="panel-desc">Compile a strategic briefing for every meeting on today's calendar.</p>
+
+            <div class="datebox">
+                <span class="datebox-label">Investigation date</span>
+                <strong class="datebox-value" id="current-date">—</strong>
+                <span class="datebox-tz" id="current-tz"></span>
+            </div>
+
+            <button id="generate-btn" class="btn btn-primary full">
+                <i class="fa-solid fa-bolt"></i>
+                <span class="btn-label">Generate briefing</span>
+            </button>
+
+            <!-- Live run status. Elapsed time is measured; the caption describes
+                 the pipeline stage, it is not a completion claim. -->
+            <div class="run hidden" id="run-status" role="status" aria-live="polite">
+                <div class="run-top">
+                    <span class="run-spinner"></span>
+                    <div class="run-copy">
+                        <strong id="run-title">Working…</strong>
+                        <span id="run-sub">Contacting the agent</span>
+                    </div>
+                    <span class="run-timer" id="run-timer">0s</span>
+                </div>
+                <div class="run-bar"><i></i></div>
+            </div>
+
+            <div class="side-divider"></div>
+
+            <h3 class="side-label">System status</h3>
+            <ul class="svc" id="svc-list">
+                <li data-svc="backend">
+                    <span class="svc-dot"></span>
+                    <span class="svc-name">Backend API</span>
+                    <span class="svc-port">:8000</span>
+                </li>
+                <li data-svc="mcp">
+                    <span class="svc-dot"></span>
+                    <span class="svc-name">MCP server</span>
+                    <span class="svc-port">:8100</span>
+                </li>
+            </ul>
+
+            <div class="tools-mini" id="tools-mini" hidden>
+                <h3 class="side-label">
+                    Tools discovered <em id="tool-count">0</em>
+                </h3>
+                <div class="tool-chips" id="tool-chips"></div>
+            </div>
+
+            <div class="side-divider"></div>
+
+            <h3 class="side-label">Quick references</h3>
+            <ul class="quick">
+                <li>
+                    <a href="https://outlook.office.com/calendar" target="_blank" rel="noopener">
+                        <i class="fa-regular fa-calendar"></i> Outlook Calendar
+                        <i class="fa-solid fa-arrow-up-right-from-square out"></i>
+                    </a>
+                </li>
+                <li>
+                    <a href="https://outlook.office.com/mail" target="_blank" rel="noopener">
+                        <i class="fa-regular fa-envelope"></i> Outlook Mail
+                        <i class="fa-solid fa-arrow-up-right-from-square out"></i>
+                    </a>
+                </li>
+                <li>
+                    <a href="https://www.office.com/launch/onedrive" target="_blank" rel="noopener">
+                        <i class="fa-solid fa-cloud"></i> OneDrive
+                        <i class="fa-solid fa-arrow-up-right-from-square out"></i>
+                    </a>
+                </li>
+            </ul>
+        </section>
+    </aside>
+
+    <!-- ===================== BRIEFING ===================== -->
+    <section class="panel brief">
+        <header class="brief-head">
+            <div>
+                <h2><i class="fa-solid fa-clipboard-list"></i> Strategic briefing</h2>
+                <span class="brief-window" id="brief-window"></span>
+            </div>
+
+            <div class="brief-actions" id="brief-actions" hidden>
+                <button class="iconbtn" id="copy-btn" title="Copy markdown" aria-label="Copy markdown">
+                    <i class="fa-regular fa-copy"></i>
+                </button>
+                <button class="iconbtn" id="download-btn" title="Download .md" aria-label="Download markdown">
+                    <i class="fa-solid fa-download"></i>
+                </button>
+                <button class="iconbtn" id="print-btn" title="Print / save as PDF" aria-label="Print">
+                    <i class="fa-solid fa-print"></i>
+                </button>
+            </div>
+        </header>
+
+        <div class="brief-body" id="briefing-view">
+            <!-- Empty state -->
+            <div class="state">
+                <div class="state-ico"><i class="fa-regular fa-folder-open"></i></div>
+                <h3>No briefing yet</h3>
+                <p>Hit <strong>Generate briefing</strong> to sweep today's calendar, pull the conversation history behind each meeting, and compile it into one document.</p>
+            </div>
+        </div>
+    </section>
+
+</main>
+
+<div class="toasts" id="toasts" aria-live="polite"></div>
+
+<!-- config.js must load first; it defines the API endpoint for main.js. -->
+<script src="config.js"></script>
+<script src="main.js"></script>
+</body>
+</html>

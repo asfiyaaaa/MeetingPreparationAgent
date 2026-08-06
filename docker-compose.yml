@@ -1,0 +1,91 @@
+# Meeting Preparation Agent — three tiers, three containers.
+#
+#   cp .env.example .env     # fill in credentials
+#   docker compose up --build
+#   open http://localhost:3000
+#
+# Secrets come from .env at runtime via env_file. They are never baked into an
+# image — .dockerignore excludes .env from every build context.
+
+services:
+
+  # --------------------------------------------------------------- MCP server
+  # Owns every Microsoft Graph credential. Not published to the host: only the
+  # backend needs to reach it, over the internal network.
+  mcp-server:
+    build:
+      context: .
+      target: mcp-server
+    image: meetingprep-mcp:latest
+    container_name: meetingprep-mcp
+    restart: unless-stopped
+    env_file: [.env]
+    environment:
+      MCP_BIND_HOST: 0.0.0.0
+      MCP_PORT: "8100"
+    volumes:
+      # Logs outlive the container, so a crash can still be diagnosed after
+      # `docker compose down`. Separate volume per service: the two processes
+      # must never rotate the same file.
+      - mcp-logs:/app/logs
+    expose:
+      - "8100"
+    networks: [meetingprep]
+
+  # ------------------------------------------------------------- Backend API
+  # Holds no Graph credentials — only the chat-model key.
+  backend:
+    build:
+      context: .
+      target: backend
+    image: meetingprep-api:latest
+    container_name: meetingprep-api
+    restart: unless-stopped
+    env_file: [.env]
+    environment:
+      BACKEND_BIND_HOST: 0.0.0.0
+      BACKEND_PORT: "8000"
+      # Reach the MCP server by service name. This must stay separate from the
+      # server's own bind address, which is 0.0.0.0.
+      MCP_SSE_URL: http://mcp-server:8100/sse
+      # Same-origin through nginx, so CORS is unused; kept for direct access
+      # to the published port during debugging.
+      CORS_ORIGINS: http://localhost:3000,http://127.0.0.1:3000
+      # Which meetings have already been reminded. On a volume so a restart
+      # or redeploy never re-sends mail for a meeting already covered.
+      REMINDER_STATE_FILE: /data/sent_reminders.json
+    volumes:
+      - reminder-state:/data
+      - backend-logs:/app/logs
+    depends_on:
+      mcp-server:
+        condition: service_healthy
+    ports:
+      # Optional: only needed to hit the API directly. The dashboard reaches it
+      # through the nginx proxy, not this mapping.
+      - "8000:8000"
+    networks: [meetingprep]
+
+  # ---------------------------------------------------------------- Frontend
+  frontend:
+    build:
+      context: .
+      dockerfile: docker/Dockerfile.frontend
+    image: meetingprep-web:latest
+    container_name: meetingprep-web
+    restart: unless-stopped
+    depends_on:
+      backend:
+        condition: service_started
+    ports:
+      - "3000:8080"
+    networks: [meetingprep]
+
+networks:
+  meetingprep:
+    driver: bridge
+
+volumes:
+  reminder-state:
+  mcp-logs:
+  backend-logs:
